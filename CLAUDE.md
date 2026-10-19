@@ -3,19 +3,19 @@
 ---
 ## REGLA NUMERO 1 — OBLIGATORIA — LEER ANTES DE CUALQUIER EDICION
 
-**NUNCA editar archivos HTML de secciones directamente.**
-**NUNCA usar Read/Grep/Edit sobre seccion_XX.html para modificar narrativa.**
+**Toda edicion narrativa se hace SOLO en los `.js` de secciones.**
 
-El flujo de edicion es SIEMPRE este, sin excepciones:
+Archivo: `secciones/seccion-XX-historia.js` (ej: `seccion-01-historia.js`, `seccion-03b-historia.js`).
+Formato: `const CAPITULO_XX = { titulo, subtitulo, parrafos: [ { tipo, texto } ] }`, donde `tipo` es `"narrativo"`, `"dialogo"`, `"escena"` o `"imagen"`.
 
-1. `query_index.py` — localizar parrafos por data-id, texto, personaje, etc.
-2. `filter.py --minimal` — extraer solo los parrafos necesarios a story_temp.html
-3. Editar `story_temp.html` con los cambios narrativos
-4. `patch.py` — aplicar los cambios de vuelta al HTML original
+Flujo:
+1. Localizar el parrafo con Grep/Read sobre el `.js` de la seccion.
+2. Editar el texto directamente en el `.js`.
+3. Verificar sintaxis: `node --check secciones/seccion-XX-historia.js`.
 
-**Por que:** Editar directamente consume hasta 10x mas tokens (leer archivos de 9000+ palabras completos), rompe el sistema de data-id, y es propenso a errores. El flujo de scripts extrae solo lo necesario.
+**Los HTML originales (`seccion_XX.html`) son SOLO consulta/metadata** (`data-reveals`, `data-day`, etc.). NO editarlos para cambiar narrativa; el lector consume el `.js`.
 
-**Si el usuario pide una edicion narrativa y no has corrido filter.py primero — DETENTE y usa el flujo correcto.**
+**Scripts Python en PAUSA:** el flujo viejo `query_index.py` → `filter.py` → `patch.py` (que editaba los HTML) ya no se usa. No lo invoques salvo que el usuario lo pida explicitamente.
 
 ---
 
@@ -100,9 +100,9 @@ Historia de fantasía épica protagonizada por Axel, un gato montés arquero sol
 **Archivos separados para desarrollo de secciones individuales:**
 
 **🎯 SECCIONES PRINCIPALES COMPLETAS:**
-- **seccion_01.html** - Capítulo 1: El Encuentro (Día 1) - Encuentro Axel-Seraphina y backstory del búho
-- **seccion_02.html** - Capítulo 2: Viaje y Aliados (Días 2-10) - Encuentros de aliados (mapaches, Lyra, conejos)
-- **seccion_03.html** - Capítulo 3: Valle de los Susurradores (Días 3-4) - Espíritus proféticos
+- **seccion_01.html** - Capítulo 1: El Encuentro - Encuentro Axel-Seraphina y backstory del búho
+- **seccion_02.html** - Capítulo 2: Viaje y Aliados - Encuentros de aliados (mapaches, Lyra, conejos)
+- **seccion_03.html** - Capítulo 3: Valle de los Susurradores - Espíritus proféticos
 - **seccion_03B.html** - Capítulo 3B: Bosque de Cuervos Espejo - Confesiones de Seraphina, primeras sospechas
 - **seccion_04.html** - Capítulo 4: Cuevas Brillantes - Rescate y revelaciones parciales
 - **seccion_05.html** - Capítulo 5: Aldea de los Zorros Plateros - Herreros y flechas de plata
@@ -113,21 +113,21 @@ Historia de fantasía épica protagonizada por Axel, un gato montés arquero sol
 - **seccion_07A.html** - Capítulo 7A: Torneo de los Mapaches Cartógrafos (secuencial, no alternativo)
 - **seccion_07B.html** - Capítulo 7B: Disputa del Mapa y Festival Inter-especies (secuencial, no alternativo)
 
-**🌟 SECCIONES DE DESARROLLO TARDÍO (Días 8-11):**
+**🌟 SECCIONES DE DESARROLLO TARDÍO (post-revelación):**
 - **seccion_08.html** - Capítulo 8: Revelación completa en Bosque de Cuervos Espejo (canónica)
-- **seccion_08A.html** - Capítulo 8A: El Río de las Nutrias Velocistas (Día 9)
-- **seccion_08B.html** - Capítulo 8B: La Cueva de los Murciélagos Críticos (Día 9)
-- **seccion_08C.html** - Capítulo 8C: El Valle de las Mariposas Mensajeras (Día 9)
-- **seccion_09.html** - Capítulo 9: Crisis en Valle Tranquilo (Días 9-10)
-- **seccion_09A.html** - Capítulo 9A: El Laberinto de los Tejones Excavadores (Día 10)
-- **seccion_09B.html** - Capítulo 9B: El Último Campamento (Día 10 noche)
-- **seccion_10.html** - Capítulo 10: El Templo Celestial y Resolución Final (Días 10-11)
+- **seccion_08A.html** - Capítulo 8A: El Río de las Nutrias Velocistas
+- **seccion_08B.html** - Capítulo 8B: La Cueva de los Murciélagos Críticos
+- **seccion_08C.html** - Capítulo 8C: El Valle de las Mariposas Mensajeras
+- **seccion_09.html** - Capítulo 9: Crisis en Valle Tranquilo
+- **seccion_09A.html** - Capítulo 9A: El Laberinto de los Tejones Excavadores
+- **seccion_09B.html** - Capítulo 9B: El Último Campamento (noche)
+- **seccion_10.html** - Capítulo 10: El Templo Celestial y Resolución Final
 
 **📋 ARCHIVOS DE RESPALDO:**
 - **seccion_07_backup.html** - Versión de respaldo de sección 7
 
 **📝 NOTAS IMPORTANTES:**
-- **ESTADO ACTUAL**: Historia completa desarrollada en secciones individuales (Días 1-11)
+- **ESTADO ACTUAL**: Historia completa desarrollada en secciones individuales
 - **EXPANSIÓN TARDÍA**: Secciones 8-10 contienen desarrollo detallado post-revelación
 - **SISTEMA DE VARIANTES**: Secciones con sufijos A/B/C son SECUENCIALES (no alternativas). Orden canónico: 01→02→03→03B→04→05→06→07→07A→07B→08→08A→08B→08C→09→09A→09B→10
 - **CAMBIO DE FLUJO DE TRABAJO**: Secciones individuales son ahora la fuente primaria
@@ -409,26 +409,27 @@ Edit —....\seccion_XX.html—  # Trabajar exclusivamente en secciones individu
 
 - **Danza Hipnótica de Mantis**: Poder de manipulación emocional. NO es control mental total - funciona amplificando emociones existentes o creando estados de sugestión. Las criaturas con voluntad fuerte pueden resistir.
 
-#### Cronología Completa del Viaje - Orden Canónico de Lectura
-- **Día 1**: Encuentro inicial con Seraphina en Montañas Heladas (seccion_01.html)
-- **Días 2-4**: Viaje con múltiples encuentros de aliados: mapaches, Lyra, cabra filosófica, conejos (seccion_02.html)
-- **Días 3-4**: Valle de los Susurradores, espíritus proféticos (seccion_03.html)
-- **Día 4-5**: Bosque de Cuervos Espejo, confesiones de Seraphina, primeras sospechas (seccion_03B.html)
-- **Días 5-6**: Cuevas Brillantes, rescate y revelaciones parciales (seccion_04.html)
-- **Día 6-7**: Aldea de los Zorros Plateros, flechas de plata (seccion_05.html)
-- **Día 7**: Jardín de Intenciones, rosa de Seraphina (seccion_06.html)
-- **Día 7-8**: Reencuentro familiar en Valle Tranquilo (seccion_07.html)
-- **Día 8**: Torneo de Mapaches Cartógrafos (seccion_07A.html)
-- **Día 8**: Disputa del Mapa y Festival Inter-especies (seccion_07B.html)
-- **Día 8-9**: Revelación COMPLETA en Bosque de Cuervos Espejo (seccion_08.html)
-- **Día 9 (Post-revelación)**: Sanación grupal:
-  - Río de las Nutrias Velocistas (seccion_08A.html)
-  - Cueva de los Murciélagos Críticos Gastronómicos (seccion_08B.html)
-  - Valle de las Mariposas Mensajeras (seccion_08C.html)
-- **Días 9-10**: Crisis familiar en Valle Tranquilo, despedida de Ember (seccion_09.html)
-- **Día 10**: Laberinto de los Tejones Excavadores, preparación final (seccion_09A.html)
-- **Día 10 (noche)**: Último campamento antes del destino (seccion_09B.html)
-- **Días 10-11**: Templo Celestial, confrontación final y múltiples epílogos (seccion_10.html)
+#### Cronología del Viaje - Orden Canónico de Lectura
+
+> **REGLA DE TIEMPO (actualizada Jul 2026):** La novela usa **tiempo relativo/episódico** en la página (modelo: caps 1-2 — "esa noche", "al tercer día" dentro de un episodio acotado, "tres semanas atrás", "dos lunas"). **NO hay reloj global de días exactos**; la vieja regla de "11 días / Días 2-4" queda **jubilada** (la propia prosa de los caps 1-2 ya suma más de dos semanas, contradiciendo el andamiaje). El único reloj con **peso de trama** es la **luna llena** (necesaria para la tercera llave, Nido de las Águilas Estelares) — ese sí se puede dramatizar. Continuidad a vigilar (invisible al lector): fase lunar, curación de heridas de Seraphina, estaciones.
+
+Orden canónico (secuencia, sin días absolutos):
+1. Encuentro inicial con Seraphina en Montañas Heladas (seccion_01.html)
+2. Viaje con múltiples encuentros de aliados: mapaches, Lyra, cabra filosófica, conejos (seccion_02.html)
+3. Valle de los Susurradores, espíritus proféticos (seccion_03.html)
+4. Bosque de Cuervos Espejo, confesiones de Seraphina, primeras sospechas (seccion_03B.html)
+5. Cuevas Brillantes, rescate y revelaciones parciales (seccion_04.html)
+6. Aldea de los Zorros Plateros, flechas de plata (seccion_05.html)
+7. Jardín de Intenciones, rosa de Seraphina (seccion_06.html)
+8. Reencuentro familiar en Valle Tranquilo (seccion_07.html)
+9. Torneo de Mapaches Cartógrafos (seccion_07A.html)
+10. Disputa del Mapa y Festival Inter-especies (seccion_07B.html)
+11. Revelación COMPLETA en Bosque de Cuervos Espejo (seccion_08.html)
+12. Sanación grupal: Río de las Nutrias (08A), Murciélagos Críticos Gastronómicos (08B), Mariposas Mensajeras (08C)
+13. Crisis familiar en Valle Tranquilo, despedida de Ember (seccion_09.html)
+14. Laberinto de los Tejones Excavadores, preparación final (seccion_09A.html)
+15. Último campamento antes del destino (seccion_09B.html)
+16. Templo Celestial, confrontación final y múltiples epílogos (seccion_10.html)
 
 #### Datos Históricos Inmutables
 - **Masacre de la Familia de Seraphina**: Ocurrió hace 2 años. Mataron a 23 mantis religiosas incluyendo hermanas y pareja de Seraphina. Fue un ataque territorial, no genocidio planificado.
