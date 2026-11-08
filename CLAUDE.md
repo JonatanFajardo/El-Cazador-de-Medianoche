@@ -47,6 +47,26 @@ Si el capitulo cae a registro YA, sensiblero o "Disney moralizante" → revisar 
 
 ---
 
+## PATRONES DE CLARIDAD RECURRENTES (APLICAR AL ESCRIBIR Y AL REVISAR)
+
+Fallos que el usuario ha detectado como confusos a nivel de frase. Antes de proponer prosa nueva o editar un parrafo, pasar este checklist. (Ver tambien el checklist de memoria `feedback_claridad_parrafo.md`.)
+
+1. **Posesivo/sujeto ambiguo ("Sus…").** Si el parrafo anterior hablaba de otro personaje, un "Sus X" arrastra ese sujeto y confunde. → Nombrar al dueño explicito la primera vez (`Sus almohadillas` → `Las almohadillas de Axel`). Caso real: seccion-01, las almohadillas de Axel se leian como de Seraphina.
+
+2. **Detalle "de la nada" (clausula absoluta colgada).** Una imagen pegada al final sin causa ni tiempo cae de sorpresa (`…, el cuenco enfriandose olvidado frente a ella`). → Darle **causa** y **paso de tiempo**: convertirla en accion del personaje con un conector (`lo sostuvo sin probarlo… hasta que la sopa se enfrio`). El lector debe sentir *por que* pasa y *que* transcurrio.
+
+3. **Participios/gerundios apilados** ("enfriandose olvidado", "mirando temblando"). → Separar en dos ideas: una accion + su resultado.
+
+4. **Palabra especifica sin anclaje** (ej. "almohadillas" = cojinetes felinos). No hay que explicarla, pero el contexto inmediato debe dejar claro de que se habla (quien actua, sobre que). Si el propio autor duda de a que se refiere, reescribir el entorno, no borrar la palabra.
+
+**Regla general:** preferir *mostrar la causa* a soltar la imagen. Nombrar agente > posesivo ambiguo. Una idea por clausula.
+
+## HERRAMIENTA DE COMENTARIOS DEL LECTOR (`secciones/anotaciones.js`)
+
+Los lectores (`seccion_XX_lector.html`) cargan `anotaciones.js`: el usuario **selecciona texto** → elige un problema (chips rapidos) + nota opcional → se acumulan → **"Copiar todo"** genera un reporte. El usuario lo pega en el chat. Formato del reporte: cabecera con `Archivo JS:` y, por item, `[n] ETIQUETA · párrafo <idx>`, el texto citado entre `« »` y la nota. Para localizar: el `párrafo <idx>` es el indice en el array `parrafos` del `.js`; tambien se puede Grep el texto citado. Resolver cada item editando el `.js` correspondiente (Regla #1).
+
+---
+
 # El Cazador de Medianoche y las Lágrimas Robadas
 
 **INSTRUCCIÓN DE TRABAJO:** Comienza a leer después de este comentario `<!-- REVISADO -->` a menos que necesites información específica de secciones anteriores. El contenido anterior a esta marca ha sido revisado y aprobado como guía de referencia para actualizar información no revisada.
