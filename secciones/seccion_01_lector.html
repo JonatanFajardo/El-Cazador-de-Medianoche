@@ -361,6 +361,14 @@ body.reveal-click .illustration-block.revealed .illus-caption {
   border-left-color: rgba(212,175,55,0.22);
 }
 
+/* Beat de acción embebido DENTRO del diálogo: se lee como narración
+   (recto, más tenue) sin romper la unidad hablada en bloques sueltos */
+.dialogo .beat {
+  font-style: normal;
+  font-size: 0.9em;
+  color: rgba(200,191,166,0.7);
+}
+
 /* ═══════════════════════════════════════════════════════════
    TEMA CLARO
    ═══════════════════════════════════════════════════════════ */
@@ -443,6 +451,9 @@ body.tema-claro .dialogo + .texto-narrativo {
 }
 body.tema-claro .dialogo + .dialogo {
   border-left-color: rgba(120,90,20,0.2);
+}
+body.tema-claro .dialogo .beat {
+  color: rgba(60,48,32,0.62);
 }
 body.tema-claro.reveal-click p.img-trigger {
   border-bottom-color: rgba(120,90,20,0.25);
