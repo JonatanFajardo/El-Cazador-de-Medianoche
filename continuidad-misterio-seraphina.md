@@ -26,7 +26,7 @@ La pista maestra de la sección. Tres pulsos escalados:
 |---|-------------|--------|------------------|-----------------------------------|
 | a | «La madera del arco pulsó tibia contra sus almohadillas, sin alarma, sin advertencia» | El Encuentro Fatídico | El arco mágico no detecta amenaza → Axel se tranquiliza | El arco del padre (víctima #6 de Seraphina) percibe algo que no es "peligro" convencional: a la asesina de su dueño |
 | b | «El arco pulsó una vez — distinto al calor de advertencia. Algo entre reconocimiento y llamada» | Observaciones Silenciosas (al oír los lugares de las Lágrimas) | Resonancia mística con la búsqueda de las Lágrimas | **Reconocimiento**: el arco "conoce" el rastro ligado a la muerte del padre |
-| c | «Un pulso frío, rápido, de raíz a punta. Nunca había sentido eso antes» → «El arco estaba quieto ahora. Inerte» | El Comienzo del Viaje (empacando, Axel mira a Seraphina) | Fenómeno inexplicable que Axel archiva | El arco reacciona **directamente a ella** y se apaga cuando la mira: la pista más fuerte, puesta donde Axel no la conecta |
+| c | «Un pulso frío, rápido, de raíz a punta. Nunca había sentido eso antes» → «El arco estaba quieto ahora. Inerte» | Ramas Particularmente Violentas (empacando, Axel mira a Seraphina) | Fenómeno inexplicable que Axel archiva | El arco reacciona **directamente a ella** y se apaga cuando la mira: la pista más fuerte, puesta donde Axel no la conecta |
 
 - **Setup → Payoff:** revelación §08 (qué es Seraphina) + conexión con el padre (§08/§10, espíritu en el Templo).
 - **Blindaje:** Axel «guardó el detalle… junto al silencio sobre la desaparición de su padre» (cita «no tenían explicación todavía») — lo registra pero **NO sospecha de ella**. Correcto.
@@ -78,7 +78,7 @@ La pista maestra de la sección. Tres pulsos escalados:
 
 ## RELOJ DE TENSIÓN (stakes genuinos, NO pista de misterio)
 - **La maldición de la madre AVANZA** `[PLANTADO]`. Dramatizado en §01 (La Primera Mención): «Una maldición la está convirtiendo en piedra, sin prisa, un poco más cada día… Cuando salí a buscar la cura, mi madre ya no podía doblar las patas delanteras… antes de que el frío de la piedra le alcance el centro. Por eso no puedo esperar». Función: dar **urgencia/momentum** al medio estático sin inventar un reloj de días global (ver `feedback_tiempo_relativo`). Se lee como **desesperación genuina de víctima** → refuerza la simpatía del lector; NO delata manipulación (Regla de Oro intacta). Resonancia sutil: «frío de la piedra» ecoa el «pulso frío» del arco (PISTA-01c). Payoff: §10 (curación de la madre).
-- **Hilo de la mochila robada — mantenido vivo en la zona de arrastre (día 2).** Antes quedaba mudo en «Conociendo a la Forastera»; ahora se recuerda ahí («la mitad de sus vendas y su hilo seguían en la bolsa robada, ladera arriba, bajo un mapache»). Cadena completa: robo (Recolección Modesta) → falta de material (Primeros Auxilios) → recordatorio día 2 → 2º intento/crías (Primera Mención) → pelea grande (Observaciones Silenciosas) → despedida del mapache (Comienzo del Viaje). Subtrama deliberada; pago al final de §01.
+- **Hilo de la mochila robada — mantenido vivo en la zona de arrastre (día 2).** Antes quedaba mudo en «Conociendo a la Forastera»; ahora se recuerda ahí («la mitad de sus vendas y su hilo seguían en la bolsa robada, ladera arriba, bajo un mapache»). Cadena completa: robo (Recolección Modesta) → falta de material (Primeros Auxilios) → recordatorio día 2 → 2º intento/crías (Primera Mención) → pelea grande (El Guardián del Montón) → despedida del mapache (El Comienzo del Viaje). Subtrama deliberada; pago al final de §01.
 
 ## ESTADO DE CONOCIMIENTO AL CERRAR §01
 | Parte | Qué sabe / cree | Nota de blindaje |
@@ -88,6 +88,9 @@ La pista maestra de la sección. Tres pulsos escalados:
 | **Seraphina** (verdad oculta, no mostrada en prosa) | Caza gatos monteses; táctica ensayada. En §01 la prosa solo muestra dolor genuino. | No mostrar cálculo/micro-expresiones antes de §08 |
 
 ---
+
+## NOTA DE ESTRUCTURA (nov 2026)
+La antigua escena única **"Observaciones Silenciosas"** se partió en tres para mejorar el ritmo: **Observaciones Silenciosas** (observación + decisión "Iré contigo"; aquí sigue PISTA-01b), **El Guardián del Montón** (la pelea del mapache; pago del hilo de la mochila) y **Ramas Particularmente Violentas** (cierre + PISTA-01c, el pulso frío del arco). Las citas no cambiaron, solo su escena contenedora. Además se disolvió el flashback "Una semana antes" (advertencia de Piedra Vieja) en una línea de recuerdo dentro de "El Dilema del Rastreador"; y se corrigió la cuenta de días (las dos últimas mañanas pasaron a marcadores relativos: "La mañana siguiente…" / "El amanecer siguiente…", ver `feedback_tiempo_relativo`).
 
 ## EXTENSIÓN
 Este archivo cubre **§01**. Replicar el mismo esquema por sección al revisar §02 → §08 (donde las pistas pagan). Candidatas ya conocidas a rastrear: primeras sospechas en §03B, frasco de veneno §07, revelación §08, espíritu del padre §10.
