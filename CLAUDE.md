@@ -61,6 +61,18 @@ Fallos que el usuario ha detectado como confusos a nivel de frase. Antes de prop
 
 **Regla general:** preferir *mostrar la causa* a soltar la imagen. Nombrar agente > posesivo ambiguo. Una idea por clausula.
 
+## RITMO DE FRASE / FLUIDEZ (APLICAR AL ESCRIBIR Y AL REVISAR)
+
+El usuario prefiere **prosa fluida**. El defecto a evitar es el **staccato**: tiradas de 3 o mas frases muy cortas seguidas, todas terminadas en punto, que suenan a lista y cansan. **Aplica tambien a escenas de accion/peleas** — NO asumir que el staccato es bueno ahi; al usuario no le suena fluido.
+
+1. **Variar la longitud de frase.** Mezclar frases largas que fluyan con alguna corta de remate. Nunca 3+ fragmentos (<=4 palabras) en fila: unir con coma, punto y coma o conector.
+2. **Una o dos frases cortas aisladas SI valen** (dan variedad/ritmo). El problema es el *racimo* de 3+, no el fragmento suelto bien puesto.
+3. **El golpe es raro y deliberado.** Un remate corto solo pega rodeado de prosa fluida; si se repite cada pocos parrafos deja de ser golpe y es el tic a quitar.
+4. **Medir:** `scratchpad/ritmo.js` (patron de `pacing.js`) da palabras/frase y % de fragmentos por escena. Vigilar escenas por debajo de ~10 pal/frase o con >30% fragmentos.
+5. **Golpes permitidos por seccion: 2-3 maximo**, aislados y espaciados, solo donde el ritmo cortado ES el significado. En §01 son: el arco del padre ("Limpio. Intacto. Puesto alli. No perdido.", pista PISTA-02), el deadpan de la pelea ("Bien. Bien. Esto esta bien.") y el cierre de la pelea ("Todas a la vez.").
+
+No confundir con el checklist de CLARIDAD: esto es ritmo/fluidez, no sujeto ambiguo. (Ver memoria `feedback_prosa_fluida.md`.)
+
 ## HERRAMIENTA DE COMENTARIOS DEL LECTOR (`secciones/anotaciones.js`)
 
 Los lectores (`seccion_XX_lector.html`) cargan `anotaciones.js`: el usuario **selecciona texto** → elige un problema (chips rapidos) + nota opcional → se acumulan → **"Copiar todo"** genera un reporte. El usuario lo pega en el chat. Formato del reporte: cabecera con `Archivo JS:` y, por item, `[n] ETIQUETA · párrafo <idx>`, el texto citado entre `« »` y la nota. Para localizar: el `párrafo <idx>` es el indice en el array `parrafos` del `.js`; tambien se puede Grep el texto citado. Resolver cada item editando el `.js` correspondiente (Regla #1).
